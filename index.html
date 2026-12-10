@@ -143,7 +143,7 @@ footer strong{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-
   Easy Travel × Dubaï Bons Plans · WhatsApp +261 38 71 638 98 · Dubaï +971 55 184 4385
 </footer>
 
-<script src="questions.js"></script>
+<script src="questions.js?v=5"></script>
 <script>
 {
 const {WA,CODES,Q,S,has:H,showExtra:SX,val:V,phone,pack}=window.QV;
@@ -258,7 +258,7 @@ function text(link){
 let msg='';
 async function buildLink(){
  let link='';
- if(HOSTED){try{link=new URL('fiche.html',location.href).href+'#'+await pack(QV.compact({...A,_d:new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})}))}catch(e){link=''}}
+ if(HOSTED){try{link=new URL('fiche.html',location.href).href+'#'+await pack(QV.compact?QV.compact({...A,_d:new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})}):A)}catch(e){link=''}}
  msg=text(link);
  const wa=$('wa');if(wa)wa.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 }
