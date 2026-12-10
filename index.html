@@ -37,7 +37,7 @@ button,input,textarea{font:inherit;color:inherit}
 @keyframes zoom{from{transform:scale(1.08)}to{transform:none}}
 </style>
 <header class="hero">
-  <img class="bg" src="img/burj.jpg" alt="Burj Khalifa et la fontaine de Dubaï">
+  <img class="bg" src="burj.jpg" alt="Burj Khalifa et la fontaine de Dubaï">
   <div class="txt">
     <div class="brand">Easy Travel × Dubaï Bons Plans</div>
     <h1>Votre Dubaï sur mesure</h1>
@@ -138,7 +138,7 @@ function field(q){
  if(q.k==='phone')return `<div class="q"><label class="ql" for="tel">${lab}</label>${hint}<div class="phone"><select id="tel_c" name="tel_c" aria-label="Indicatif pays"><option value="">Indicatif…</option>${CODES.map(([c,n])=>`<option value="${c}" ${A.tel_c===c?'selected':''}>${c==='autre'?esc(n):`${esc(n)} (${c})`}</option>`).join('')}</select><input type="text" id="tel_o" name="tel_o" placeholder="+…" inputmode="tel" aria-label="Indicatif de votre pays" value="${esc(A.tel_o||'')}" ${A.tel_c==='autre'?'':'hidden'}><input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel-national" placeholder="Ex : 34 12 345 67" value="${esc(A.tel||'')}"></div><div class="err" id="e-tel"></div></div>`;
  if(q.k==='text')return `<div class="q"><label class="ql" for="${q.id}">${lab}</label><input type="text" id="${q.id}" name="${q.id}" placeholder="${esc(q.ph||'')}" value="${esc(A[q.id]||'')}"><div class="err" id="e-${q.id}">Merci de remplir ce champ.</div></div>`;
  if(q.k==='area')return `<div class="q"><label class="ql" for="${q.id}">${lab}</label>${hint}<textarea id="${q.id}" name="${q.id}" placeholder="${esc(q.ph||'')}">${esc(A[q.id]||'')}</textarea></div>`;
- if(q.k==='tiles')return `<fieldset class="q"><legend>${lab}</legend>${hint}<div class="tiles">${q.o.map(([k,n])=>`<label class="tile"><input type="checkbox" name="${q.id}" value="${esc(n)}" ${has(q.id,n)?'checked':''}><img src="img/${k}.jpg" alt="" loading="lazy"><span class="tick">✓</span><b>${esc(n)}</b></label>`).join('')}</div></fieldset>`;
+ if(q.k==='tiles')return `<fieldset class="q"><legend>${lab}</legend>${hint}<div class="tiles">${q.o.map(([k,n])=>`<label class="tile"><input type="checkbox" name="${q.id}" value="${esc(n)}" ${has(q.id,n)?'checked':''}><img src="${k}.jpg" alt="" loading="lazy"><span class="tick">✓</span><b>${esc(n)}</b></label>`).join('')}</div></fieldset>`;
  const type=q.k==='check'?'checkbox':'radio';
  const ex=q.extra?`<div class="extra" id="x-${q.id}" ${showExtra(q)?'':'hidden'}><input type="text" name="${q.id}_x" aria-label="${esc(q.extra.ph)}" placeholder="${esc(q.extra.ph)}" value="${esc(A[q.id+'_x']||'')}"></div>`:'';
  return `<fieldset class="q"><legend>${lab}</legend>${hint}<div class="chips${q.col?' col':''}">${q.o.map(o=>`<label class="chip"><input type="${type}" name="${q.id}" value="${esc(o)}" ${has(q.id,o)?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div>${ex}</fieldset>`;
@@ -204,7 +204,7 @@ function render(){
  prog.innerHTML=S.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
  if(step<S.length){
   const s=S[step];
-  ban.src=`img/${s.img}.jpg`;ban.hidden=false;
+  ban.src=`${s.img}.jpg`;ban.hidden=false;
   f.innerHTML=`<div class="stepno">Étape ${step+1} sur ${S.length}</div><h2>${esc(s.t)}</h2><p class="lede">${esc(s.l)}</p>${s.q.map(field).join('')}`;
   nav.innerHTML=`<div class="navrow">${step?'<button class="btn ghost" type="button" id="prev">Retour</button>':''}<button class="btn main" type="button" id="next">${step===S.length-1?'Voir mon récapitulatif':'Continuer'}</button></div>`;
  } else {
