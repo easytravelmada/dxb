@@ -117,6 +117,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--gold);cursor:pointer
 .phone{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .phone [hidden]{display:none}
 .lbl{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.bubble{display:inline-flex;gap:8px;align-items:center;margin:0 0 14px;padding:8px 14px;border-radius:999px;background:var(--navy);color:var(--gold2);font-size:14px;font-weight:500;border:1px solid var(--gold);animation:pop .3s ease}
+.bubble span{color:var(--gold);font-weight:700}
 .react{min-height:1.4em;margin:14px 0 0;color:var(--acc);font-weight:500;text-align:center;font-family:"Playfair Display",Georgia,serif;font-size:18px;font-style:italic}
 .navrow{display:flex;gap:10px;margin-top:16px}
 .btn{flex:1;min-height:54px;border-radius:16px;border:0;font-weight:600;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:0 16px;text-align:center}
@@ -149,7 +151,7 @@ const KEY='etdbp-quiz-v3';
 const HOSTED=/^https?:$/.test(location.protocol)&&!/claude/i.test(location.hostname);
 const $=id=>document.getElementById(id);
 const stage=$('stage'),nav=$('nav'),react=$('react'),ban=$('ban'),quiz=$('quiz');
-let A={nuits:7},i=0,timer=0;
+let A={nuits:7},i=0,timer=0,carry='';
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){A=s.a||A;i=Math.min(s.i||0,Q.length)}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:A,i}))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -188,7 +190,8 @@ function render(dir=1){
  const q=Q[i];
  if(q.k==='range'&&(A[q.id]===undefined||A[q.id]===''))A[q.id]=q.def;
  if(q.img){ban.src=q.img;ban.hidden=false}else ban.hidden=true;
- stage.innerHTML=`<div class="scr${dir<0?' backwards':''}"><h2>${esc(q.t(A))}</h2>${q.h?`<p class="hint">${esc(q.h)}</p>`:''}<div class="ui">${ui(q)}</div></div>`;
+ const bub=carry&&dir>0?`<p class="bubble"><span aria-hidden="true">✓</span> ${esc(carry)}</p>`:'';carry='';
+ stage.innerHTML=`<div class="scr${dir<0?' backwards':''}">${bub}<h2>${esc(q.t(A))}</h2>${q.h?`<p class="hint">${esc(q.h)}</p>`:''}<div class="ui">${ui(q)}</div></div>`;
  nav.innerHTML=navHTML(q);
  save();
 }
@@ -219,7 +222,7 @@ stage.addEventListener('click',e=>{
   const ex=$('extra');if(ex)ex.hidden=!showExtra(q);
   const r=q.r&&q.r[v];react.textContent=r||'';save();refreshNav();
   if(showExtra(q)){setTimeout(()=>$('x')?.focus(),50);return}
-  clearTimeout(timer);timer=setTimeout(()=>go(i+1),r?900:380);
+  carry=r||'';clearTimeout(timer);timer=setTimeout(()=>go(i+1),r?650:380);
  } else {
   const arr=A[q.id]=Array.isArray(A[q.id])?A[q.id]:[];
   const k=arr.indexOf(v);if(k<0)arr.push(v);else arr.splice(k,1);
