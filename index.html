@@ -124,7 +124,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--gold);cursor:pointer
 .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
 .btn.wa{background:#1f9d55;color:#fff}
 .btn:disabled{opacity:.45;cursor:default}
-.sum{list-style:none;margin:18px 0 0;padding:0}
+.sumt{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:20px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.sum{list-style:none;margin:10px 0 0;padding:0}
 .sum li{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .sum li span{flex:1}
 .sum li b{display:block;font-size:13px;color:var(--mute);font-weight:500}
@@ -262,13 +263,13 @@ async function buildLink(){
 function recap(){
  ban.src='palm.jpg';ban.hidden=false;
  const rows=Q.map((q,n)=>[q.s,V(A,q),n]).filter(r=>r[1]);
- stage.innerHTML=`<div class="scr done"><div class="seal" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 64 64"><path d="M15 33 49 18 40 48 32 39Z" fill="#e8cf8f"/><path d="M32 39 49 18 31 46Z" fill="#b8913f"/></svg></div><h2>Merci${first()?' '+esc(first()):''} !</h2><p class="hint">Vérifiez vos réponses, puis envoyez-les-nous sur WhatsApp en un geste.</p></div><ul class="sum">${rows.map(([s,v,n])=>`<li><span><b>${esc(s)}</b>${esc(v)}</span><button type="button" data-edit="${n}">modifier</button></li>`).join('')}</ul>`;
- nav.innerHTML=`<div class="navrow"><a class="btn wa" id="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a></div><div class="navrow" style="margin-top:10px"><button class="btn ghost" type="button" id="copy">Copier mes réponses</button></div><p class="note">WhatsApp ne s’ouvre pas ? Copiez vos réponses et envoyez-les au +261 38 71 638 98.</p>`;
- react.textContent='Nous revenons vers vous très vite avec une proposition sur mesure.';
+ const send=`<div class="navrow"><a class="btn wa" id="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a></div><div class="navrow" style="margin-top:10px"><button class="btn ghost" type="button" id="copy">Copier mes réponses</button></div><p class="note">WhatsApp ne s’ouvre pas ? Copiez vos réponses et envoyez-les au +261 38 71 638 98.</p>`;
+ stage.innerHTML=`<div class="scr done"><div class="seal" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 64 64"><path d="M15 33 49 18 40 48 32 39Z" fill="#e8cf8f"/><path d="M32 39 49 18 31 46Z" fill="#b8913f"/></svg></div><h2>Merci${first()?' '+esc(first()):''} !</h2><p class="hint">Dernière étape : envoyez-nous vos réponses sur WhatsApp, on revient vers vous très vite avec une proposition sur mesure.</p></div>${send}<h3 class="sumt">Vos réponses</h3><p class="hint" style="margin-top:2px">Une erreur ? Touchez « modifier » à côté de la réponse.</p><ul class="sum">${rows.map(([s,v,n])=>`<li><span><b>${esc(s)}</b>${esc(v)}</span><button type="button" data-edit="${n}">modifier</button></li>`).join('')}</ul>`;
+ nav.innerHTML='';
  buildLink();
 }
 
-stage.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)go(+b.dataset.edit,-1)});
+stage.addEventListener('click',async e=>{const b=e.target.closest('[data-edit]');if(b)go(+b.dataset.edit,-1);if(e.target.closest('#copy')){try{await navigator.clipboard.writeText(msg||text(''));e.target.textContent='Copié ✓'}catch(err){e.target.textContent='Copie impossible'}}});
 nav.addEventListener('click',async e=>{
  const id=e.target.closest('button,a')?.id;
  if(id==='next')next();
