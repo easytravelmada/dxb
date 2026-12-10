@@ -49,7 +49,7 @@ async function main(){
  const h=location.hash.slice(1);
  if(!h){app.innerHTML='<p class="msg">Aucune réponse dans ce lien. Ouvrez la fiche depuis le message WhatsApp du client.</p>';return}
  let A;
- try{A=await QV.unpack(h)}catch(e){app.innerHTML='<p class="msg">Ce lien est incomplet ou abîmé. Demandez au client de renvoyer le questionnaire.</p>';return}
+ try{A=QV.expand(await QV.unpack(h))}catch(e){app.innerHTML='<p class="msg">Ce lien est incomplet ou abîmé. Demandez au client de renvoyer le questionnaire.</p>';return}
  const {S,val,phone}=QV;
  const nom=A.nom||'Client';
  const tel=phone(A),digits=tel.replace(/\D/g,'');

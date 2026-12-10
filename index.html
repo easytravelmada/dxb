@@ -252,13 +252,13 @@ function text(link){
  const pick=link?Q.filter(q=>key.includes(q.id)):Q;
  let t='*Nouvelle demande · Dubaï sur mesure*\n\n';
  for(const q of pick){const v=V(A,q);if(v)t+=`*${q.s}* : ${v}\n`}
- if(link)t+=`\nFiche complète (PDF) :\n${link}`;
+ if(link)t+=`\nFiche complète pour l’agence (lien automatique, ne pas modifier) :\n${link}`;
  return t;
 }
 let msg='';
 async function buildLink(){
  let link='';
- if(HOSTED){try{const d={...A,_d:new Date().toLocaleDateString('fr-FR')};for(const k in d)if(d[k]===''||(Array.isArray(d[k])&&!d[k].length))delete d[k];link=new URL('fiche.html',location.href).href+'#'+await pack(d)}catch(e){link=''}}
+ if(HOSTED){try{link=new URL('fiche.html',location.href).href+'#'+await pack(QV.compact({...A,_d:new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})}))}catch(e){link=''}}
  msg=text(link);
  const wa=$('wa');if(wa)wa.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 }

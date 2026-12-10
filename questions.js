@@ -37,17 +37,52 @@ function val(A, q) {
 }
 const b64 = u8 => { let s = ''; for (const c of u8) s += String.fromCharCode(c); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const unb64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); const b = atob(s); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+// Format court : les choix sont envoyés comme des numéros, pas comme du texte
+const optLabel = (q, o) => Array.isArray(o) ? (q.k === 'tiles' ? o[1] : o[0]) : o;
+function compact(A) {
+  const D = [2, A._d || ''], X = {};
+  Q.forEach((q, n) => {
+    const L = (q.o || []).map(o => optLabel(q, o));
+    let v = null;
+    if (q.k === 'text' || q.k === 'area') v = A[q.id] || '';
+    else if (q.k === 'cards') { const k = L.indexOf(A[q.id]); v = k < 0 ? null : k; }
+    else if (q.k === 'chips' || q.k === 'tiles') v = L.reduce((m, l, k) => (A[q.id] || []).includes(l) ? m | (1 << k) : m, 0);
+    else if (q.k === 'range') v = A[q.id] ?? null;
+    else if (q.k === 'when') v = [A.quand || '', A.nuits || 0];
+    else if (q.k === 'contact') v = [A.tel_c || '', A.tel_o || '', A.tel || '', A.email || ''];
+    D.push(v);
+    if (q.extra && A[q.id + '_x']) X[n] = A[q.id + '_x'];
+  });
+  if (Object.keys(X).length) D.push(X);
+  return D;
+}
+function expand(D) {
+  if (!Array.isArray(D)) return D;
+  const A = {_d: D[1]}, X = D[Q.length + 2] || {};
+  Q.forEach((q, n) => {
+    const v = D[n + 2], L = (q.o || []).map(o => optLabel(q, o));
+    if (q.k === 'text' || q.k === 'area') A[q.id] = v || '';
+    else if (q.k === 'cards') A[q.id] = v == null ? '' : L[v];
+    else if (q.k === 'chips' || q.k === 'tiles') A[q.id] = L.filter((l, k) => v & (1 << k));
+    else if (q.k === 'range') A[q.id] = v ?? '';
+    else if (q.k === 'when') { A.quand = v[0]; A.nuits = v[1]; }
+    else if (q.k === 'contact') [A.tel_c, A.tel_o, A.tel, A.email] = v;
+    if (X[n]) A[q.id + '_x'] = X[n];
+  });
+  return A;
+}
 async function pack(obj) {
   const raw = new TextEncoder().encode(JSON.stringify(obj));
+  let best = 'j' + b64(raw);
   if (window.CompressionStream) {
-    try { const out = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z' + b64(new Uint8Array(out)); } catch (e) {}
+    try { const out = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); const z = 'z' + b64(new Uint8Array(out)); if (z.length < best.length) best = z; } catch (e) {}
   }
-  return 'j' + b64(raw);
+  return best;
 }
 async function unpack(str) {
   const kind = str[0], u8 = unb64(str.slice(1));
   if (kind === 'z') { const out = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer(); return JSON.parse(new TextDecoder().decode(out)); }
   return JSON.parse(new TextDecoder().decode(u8));
 }
-return { WA, CODES, Q, S, has, showExtra, val, phone, pack, unpack };
+return { WA, CODES, Q, S, has, showExtra, val, phone, pack, unpack, compact, expand };
 })();
