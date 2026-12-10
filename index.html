@@ -4,36 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Votre Dubaï sur mesure</title>
-<meta name="claude:search" content="Questionnaire voyageur en ligne pour préparer un séjour sur mesure à Dubaï. Le voyageur répond étape par étape depuis son téléphone (profil, style, envies, budget, accompagnement), puis envoie ses réponses par WhatsApp. Grandes photos de Dubaï : Burj Khalifa, désert, plage, souks, Palm ; couleurs bleu marine et or. Formulaire multi-étapes, type sondage ou fiche client d'agence de voyage.">
+<meta name="claude:search" content="Questionnaire voyageur interactif pour préparer un séjour sur mesure à Dubaï. Une question par écran, la plupart en un toucher : cartes à choisir, photos d'activités, curseurs pour le rythme et le budget, puis envoi des réponses par WhatsApp. Grandes photos de Dubaï, couleurs bleu marine et or. Formulaire façon Typeform pour agence de voyage.">
+<meta name="description" content="Répondez en 1 minute et recevez une proposition de séjour à Dubaï qui vous ressemble.">
+<meta name="theme-color" content="#0f1d3a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: chaleureux, haut de gamme mais simple, on parle au voyageur
-   IDEA: une carte d'embarquement qu'on remplit étape par étape, de Tana à Dubaï
-   PICTURE: Dubaï au coucher du soleil — tours, voile, dunes, reflets sur le Golfe
-   COLOUR and TYPE: bleu marine profond et or, fond ivoire; Playfair Display + Montserrat
-   LAYOUT: une colonne calme, une étape par écran, barre de progression, boutons pleine largeur au pouce */
-:root{color-scheme:light dark;--bg:light-dark(#f8f5ee,#0a1428);--card:light-dark(#fff,#111f3a);--ink:light-dark(#0f1d3a,#f3ecdc);--mute:light-dark(#5d6680,#a8b0c4);--sea:light-dark(#0f1d3a,#d4b064);--sand:light-dark(#efe3c6,#2a2a2a);--coral:light-dark(#b8913f,#d4b064);--gold:#c9a24a;--line:light-dark(#e7e0cf,#233457)}
+/* VOICE: chaleureux et léger, comme une conseillère qui discute avec vous
+   IDEA: une conversation, une question à la fois, qu'on traverse en touchant des cartes
+   PICTURE: une photo de Dubaï en tête de chaque question, les envies choisies en photos
+   COLOUR and TYPE: bleu marine et or sur ivoire; Playfair Display + Montserrat
+   LAYOUT: une carte centrée, barre de progression dorée, choix plein largeur au pouce */
+:root{color-scheme:light dark;--bg:light-dark(#f8f5ee,#0a1428);--card:light-dark(#fff,#111f3a);--ink:light-dark(#0f1d3a,#f3ecdc);--mute:light-dark(#5d6680,#a8b0c4);--navy:#0f1d3a;--gold:#c9a24a;--gold2:#e8cf8f;--acc:light-dark(#b8913f,#d4b064);--line:light-dark(#e7e0cf,#233457);--soft:light-dark(#f8f5ee,#0d1a33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
-button,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{position:relative;color:#fff;overflow:hidden;min-height:clamp(380px,62vh,560px);display:flex;align-items:flex-end;background:#0f1d3a}
+.hero{position:relative;color:#fff;overflow:hidden;min-height:clamp(340px,52vh,500px);display:flex;align-items:flex-end;background:var(--navy)}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;animation:zoom 14s ease-out both}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,45,.25) 0%,rgba(10,20,45,0) 30%,rgba(10,20,45,.85) 100%)}
-.hero .txt{position:relative;z-index:1;padding:clamp(20px,5vw,48px) max(5vw,18px) 60px;max-width:640px;margin:0 auto;width:100%}
-.brand{font-size:14px;font-weight:600;display:inline-block;color:#e8cf8f;border:1px solid rgba(232,207,143,.7);background:rgba(10,20,45,.35);backdrop-filter:blur(6px);padding:6px 14px;border-radius:999px}
-.hero h1::after{content:"";display:block;width:64px;height:2px;background:#d4b064;margin-top:14px}
-.hero h1{font-size:clamp(38px,9vw,56px);margin:12px 0 8px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.hero p{margin:0;max-width:32ch;font-size:17px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,45,.25),rgba(10,20,45,0) 30%,rgba(10,20,45,.88))}
+.hero .txt{position:relative;z-index:1;padding:24px max(5vw,18px) 64px;max-width:640px;margin:0 auto;width:100%}
+.brand{font-size:13px;font-weight:600;display:inline-block;color:var(--gold2);border:1px solid rgba(232,207,143,.7);background:rgba(10,20,45,.35);backdrop-filter:blur(6px);padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(38px,9vw,56px);margin:12px 0 10px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero p{margin:0 0 18px;max-width:34ch;font-size:16px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:linear-gradient(135deg,#e2c272,#b8913f);color:var(--navy);font-weight:600;font-size:17px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.go:active{transform:scale(.97)}
 @keyframes zoom{from{transform:scale(1.08)}to{transform:none}}
 </style>
 <header class="hero">
@@ -41,78 +46,94 @@ button,input,textarea{font:inherit;color:inherit}
   <div class="txt">
     <div class="brand">Easy Travel × Dubaï Bons Plans</div>
     <h1>Votre Dubaï sur mesure</h1>
-    <p>Quelques questions, environ 3 minutes, et on vous prépare un séjour qui vous ressemble.</p>
+    <p>Environ 1 minute, presque tout se fait en un toucher. On vous prépare ensuite un séjour qui vous ressemble.</p>
+    <button class="go" type="button" id="start">Commencer <span aria-hidden="true">→</span></button>
   </div>
 </header>
 
 <style>
-main{max-width:640px;margin:-28px auto 0;padding:0 14px 48px;position:relative}
-.card{background:var(--card);border-radius:22px;padding:clamp(20px,5vw,32px);box-shadow:0 12px 40px rgba(40,30,20,.12);border:1px solid var(--line)}
-.ban{display:block;width:calc(100% + 2*clamp(20px,5vw,32px));max-width:none;margin:calc(-1*clamp(20px,5vw,32px)) calc(-1*clamp(20px,5vw,32px)) 18px;aspect-ratio:16/7;object-fit:cover}
-.card{overflow:hidden}.ban[hidden]{display:none}
-.prog{display:flex;gap:6px;margin-bottom:18px}
-.prog i{flex:1;height:6px;border-radius:6px;background:var(--line);transition:background .3s}
-.prog i.on{background:var(--gold)}
-.stepno{font-size:14px;color:var(--coral);font-weight:600}
-.card h2{font-size:clamp(28px,6vw,34px);margin:4px 0 6px;color:var(--sea)}
-.lede{color:var(--mute);margin:0 0 18px;font-size:16px}
-.q{margin:22px 0 0;border:0;padding:0}
-.q legend,.q label.ql{display:block;font-weight:600;margin-bottom:4px;padding:0}
-.hint{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-bottom:10px}
-.opt{font-weight:400;color:var(--mute);font-size:14px}
-input[type=text],textarea{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px}
-textarea{min-height:88px;resize:vertical}
-input:focus,textarea:focus{border-color:var(--sea);outline:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chip span{display:flex;align-items:center;min-height:46px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;line-height:1.25;transition:.15s}
-.chip input:checked+span{background:#0f1d3a;border-color:var(--gold);color:#f3e2b3;box-shadow:inset 0 0 0 1px var(--gold)}
-.chip input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
-.chips.col .chip{flex:1 1 100%}
-.chips.col .chip span{border-radius:14px}
-.extra{margin-top:10px}
-.phone{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-.phone select{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px;color:var(--ink)}
-.phone input[hidden]{display:none}
-@media(min-width:520px){.phone{grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr)}.phone #tel_o:not([hidden])~#tel{grid-column:1/-1}}
-.err{color:var(--coral);font-size:14px;margin-top:6px;display:none}
-.err.on{display:block}
+main{max-width:600px;margin:-30px auto 0;padding:0 12px 40px;position:relative;scroll-margin-top:12px}
+.card{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 14px 44px rgba(15,29,58,.16);border:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:14px 18px}
+.back{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:20px;line-height:1}
+.back:disabled{opacity:.3;cursor:default}
+.bar{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#e2c272,#b8913f);border-radius:6px;transition:width .4s ease}
+.count{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+.ban{display:block;width:100%;aspect-ratio:16/7;object-fit:cover}
+.body{padding:20px clamp(18px,5vw,30px) 26px}
+.scr{animation:in .35s ease both}
+.scr.backwards{animation-name:inb}
+@keyframes in{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes inb{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.body h2{font-size:clamp(25px,6vw,31px);color:var(--ink)}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.ui{margin-top:18px}
+input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;font-size:16px;padding:13px 15px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);min-height:52px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);outline:none}
+.err{color:#c0392b;font-size:14px;margin-top:8px;min-height:1em}
 </style>
-<main>
+<main id="quiz">
   <div class="card" id="card">
+    <div class="top">
+      <button class="back" type="button" id="back" aria-label="Question précédente">‹</button>
+      <div class="bar" aria-hidden="true"><i id="barfill" style="width:0"></i></div>
+      <span class="count" id="count"></span>
+    </div>
     <img class="ban" id="ban" alt="">
-    <div class="prog" id="prog"></div>
-    <form id="f" novalidate></form>
-    <div id="nav"></div>
+    <div class="body"><div id="stage"></div><p class="react" id="react" aria-live="polite"></p><div id="nav"></div></div>
   </div>
 </main>
 
 <style>
+.opts{display:grid;gap:10px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;width:100%;min-height:58px;padding:13px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--soft);cursor:pointer;transition:transform .12s,border-color .15s,background .15s}
+.opt b{font-weight:600;font-size:16px}
+.opt small{color:var(--mute);font-size:14px}
+.opt:hover{border-color:var(--acc)}
+.opt:active{transform:scale(.98)}
+.opt[aria-pressed=true]{background:var(--navy);border-color:var(--gold);color:#fff;box-shadow:inset 0 0 0 1px var(--gold)}
+.opt[aria-pressed=true] small{color:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);cursor:pointer;font-size:15px;transition:.15s}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--gold);color:var(--gold2)}
+.extra{margin-top:12px}
+.extra[hidden]{display:none}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{position:relative;border-radius:16px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:var(--bg)}
-.tile input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:2}
-.tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.tile b{display:block;padding:8px 10px 10px;font-weight:500;font-size:15px;line-height:1.25}
-.tile:has(input:checked){border-color:var(--gold)}
-.tile:has(input:checked) b{background:#0f1d3a;color:#f3e2b3}
-.tile:has(input:focus-visible){outline:3px solid var(--coral)}
-.tick{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#0f1d3a;display:none;place-items:center;font-weight:700;font-size:15px}
-.tile:has(input:checked) .tick{display:grid}
-.navrow{display:flex;gap:10px;margin-top:26px}
-.btn{flex:1;min-height:52px;border-radius:14px;border:0;font-weight:600;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:0 16px;text-align:center}
-.btn.main{background:linear-gradient(135deg,#d9b866,#b8913f);color:#0f1d3a}
-.btn.ghost{background:transparent;border:1.5px solid var(--line);flex:0 0 auto;color:var(--ink)}
+.tile{position:relative;padding:0;border-radius:16px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:var(--soft);text-align:left;transition:transform .12s}
+.tile:active{transform:scale(.97)}
+.tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:filter .2s}
+.tile b{display:block;padding:8px 10px 10px;font-weight:500;font-size:14px;line-height:1.3}
+.tile[aria-pressed=true]{border-color:var(--gold)}
+.tile[aria-pressed=true] b{background:var(--navy);color:var(--gold2)}
+.tick{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);display:none;place-items:center;font-weight:700;animation:pop .25s ease}
+.tile[aria-pressed=true] .tick{display:grid}
+@keyframes pop{from{transform:scale(.3)}to{transform:none}}
+.big{font-family:"Playfair Display",Georgia,serif;font-size:clamp(34px,9vw,44px);color:var(--acc);line-height:1.1;text-align:center}
+.desc{text-align:center;color:var(--mute);min-height:3em;margin:6px 0 14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold);cursor:pointer}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:500}
+.phone{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.phone [hidden]{display:none}
+.lbl{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.react{min-height:1.4em;margin:14px 0 0;color:var(--acc);font-weight:500;text-align:center;font-family:"Playfair Display",Georgia,serif;font-size:18px;font-style:italic}
+.navrow{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;min-height:54px;border-radius:16px;border:0;font-weight:600;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:0 16px;text-align:center}
+.btn.main{background:linear-gradient(135deg,#e2c272,#b8913f);color:var(--navy)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
 .btn.wa{background:#1f9d55;color:#fff}
-.sum{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.sum li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.sum li b{display:block;font-weight:500;color:var(--mute);font-size:14px}
-.sum button{background:none;border:0;color:var(--sea);font-size:14px;padding:4px 0;cursor:pointer;text-decoration:underline}
-.note{font-size:14px;color:var(--mute);margin-top:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.sum{list-style:none;margin:18px 0 0;padding:0}
+.sum li{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum li span{flex:1}
+.sum li b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.sum button{background:none;border:0;color:var(--acc);font-size:14px;cursor:pointer;text-decoration:underline;min-height:44px}
+.note{font-size:14px;color:var(--mute);margin-top:12px;text-align:center}
 .done{text-align:center}
-.done svg{width:120px;height:120px}
-footer{text-align:center;color:#a8b0c4;font-size:14px;padding:36px 16px 44px;background:#0f1d3a;border-top:2px solid var(--gold)}
-footer strong{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-style:italic;font-size:20px;color:#e8cf8f;display:block;margin-bottom:6px}
+.seal{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:var(--navy);display:grid;place-items:center;border:2px solid var(--gold);animation:pop .4s ease}
+footer{text-align:center;color:#a8b0c4;font-size:14px;padding:34px 16px 42px;background:var(--navy);border-top:2px solid var(--gold)}
+footer strong{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-style:italic;font-size:20px;color:var(--gold2);display:block;margin-bottom:6px}
 </style>
 <footer>
   <strong>Dubaï selon vos envies. Dubaï à votre manière.</strong>
@@ -122,112 +143,139 @@ footer strong{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-
 <script src="questions.js"></script>
 <script>
 {
-const {WA,CODES,S,has:H,showExtra:SX,val:V,phone,pack}=window.QV;
-const KEY='etdbp-questionnaire-v2';
+const {WA,CODES,Q,S,has:H,showExtra:SX,val:V,phone,pack}=window.QV;
+const KEY='etdbp-quiz-v3';
 const HOSTED=/^https?:$/.test(location.protocol)&&!/claude/i.test(location.hostname);
-const ban=document.getElementById('ban'),f=document.getElementById('f'),nav=document.getElementById('nav'),prog=document.getElementById('prog'),card=document.getElementById('card');
-let A={},step=0;
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){A=s.a||{};step=Math.min(s.s||0,S.length)}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:A,s:step}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const stage=$('stage'),nav=$('nav'),react=$('react'),ban=$('ban'),quiz=$('quiz');
+let A={nuits:7},i=0,timer=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){A=s.a||A;i=Math.min(s.i||0,Q.length)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:A,i}))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const has=(id,v)=>H(A,id,v),showExtra=q=>SX(A,q),val=q=>V(A,q);
+const has=(id,v)=>H(A,id,v),showExtra=q=>SX(A,q);
+const first=()=>(A.nom||'').split(' ')[0];
 
-function field(q){
- const lab=`${esc(q.t)}${q.opt?' <span class="opt">(facultatif)</span>':''}`;
- const hint=q.h?`<span class="hint">${esc(q.h)}</span>`:'';
- if(q.k==='phone')return `<div class="q"><label class="ql" for="tel">${lab}</label>${hint}<div class="phone"><select id="tel_c" name="tel_c" aria-label="Indicatif pays"><option value="">Indicatif…</option>${CODES.map(([c,n])=>`<option value="${c}" ${A.tel_c===c?'selected':''}>${c==='autre'?esc(n):`${esc(n)} (${c})`}</option>`).join('')}</select><input type="text" id="tel_o" name="tel_o" placeholder="+…" inputmode="tel" aria-label="Indicatif de votre pays" value="${esc(A.tel_o||'')}" ${A.tel_c==='autre'?'':'hidden'}><input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel-national" placeholder="Ex : 34 12 345 67" value="${esc(A.tel||'')}"></div><div class="err" id="e-tel"></div></div>`;
- if(q.k==='text')return `<div class="q"><label class="ql" for="${q.id}">${lab}</label><input type="text" id="${q.id}" name="${q.id}" placeholder="${esc(q.ph||'')}" value="${esc(A[q.id]||'')}"><div class="err" id="e-${q.id}">Merci de remplir ce champ.</div></div>`;
- if(q.k==='area')return `<div class="q"><label class="ql" for="${q.id}">${lab}</label>${hint}<textarea id="${q.id}" name="${q.id}" placeholder="${esc(q.ph||'')}">${esc(A[q.id]||'')}</textarea></div>`;
- if(q.k==='tiles')return `<fieldset class="q"><legend>${lab}</legend>${hint}<div class="tiles">${q.o.map(([k,n])=>`<label class="tile"><input type="checkbox" name="${q.id}" value="${esc(n)}" ${has(q.id,n)?'checked':''}><img src="${k}.jpg" alt="" loading="lazy"><span class="tick">✓</span><b>${esc(n)}</b></label>`).join('')}</div></fieldset>`;
- const type=q.k==='check'?'checkbox':'radio';
- const ex=q.extra?`<div class="extra" id="x-${q.id}" ${showExtra(q)?'':'hidden'}><input type="text" name="${q.id}_x" aria-label="${esc(q.extra.ph)}" placeholder="${esc(q.extra.ph)}" value="${esc(A[q.id+'_x']||'')}"></div>`:'';
- return `<fieldset class="q"><legend>${lab}</legend>${hint}<div class="chips${q.col?' col':''}">${q.o.map(o=>`<label class="chip"><input type="${type}" name="${q.id}" value="${esc(o)}" ${has(q.id,o)?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div>${ex}</fieldset>`;
+function ui(q){
+ const ex=q.extra?`<div class="extra" id="extra" ${showExtra(q)?'':'hidden'}><input type="text" id="x" placeholder="${esc(q.extra.ph)}" aria-label="${esc(q.extra.ph)}" value="${esc(A[q.id+'_x']||'')}"></div>`:'';
+ switch(q.k){
+ case 'text':return `<input type="text" id="in" autocomplete="name" placeholder="${esc(q.ph)}" value="${esc(A[q.id]||'')}"><div class="err" id="err"></div>`;
+ case 'cards':return `<div class="opts">${q.o.map(([v,s])=>`<button type="button" class="opt" data-v="${esc(v)}" aria-pressed="${has(q.id,v)}"><b>${esc(v)}</b>${s?`<small>${esc(s)}</small>`:''}</button>`).join('')}</div>${ex}`;
+ case 'chips':return `<div class="chips">${q.o.map(v=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${has(q.id,v)}">${esc(v)}</button>`).join('')}</div>${ex}`;
+ case 'tiles':return `<div class="tiles">${q.o.map(([k,v])=>`<button type="button" class="tile" data-v="${esc(v)}" aria-pressed="${has(q.id,v)}"><img src="${k}.jpg" alt="" loading="lazy"><span class="tick" aria-hidden="true">✓</span><b>${esc(v)}</b></button>`).join('')}</div>`;
+ case 'when':return `<input type="text" id="in" placeholder="${esc(q.ph)}" value="${esc(A.quand||'')}" aria-label="Période souhaitée"><span class="lbl">Durée du séjour</span><div class="big" id="bigv">${A.nuits} nuits</div><input type="range" id="rg" min="2" max="21" step="1" value="${A.nuits}" aria-label="Nombre de nuits"><div class="ends"><span>2 nuits</span><span>3 semaines</span></div>`;
+ case 'range':{const v=+A[q.id];return `<div class="big" id="bigv">${esc(q.L[v][0])}</div><p class="desc" id="desc">${esc(q.L[v][1])}</p><input type="range" id="rg" min="0" max="${q.L.length-1}" step="1" value="${v}" aria-label="${esc(q.s)}"><div class="ends"><span>${esc(q.L[0][0])}</span><span>${esc(q.L[q.L.length-1][0])}</span></div>`}
+ case 'area':return `<textarea id="in" placeholder="${esc(q.ph)}" aria-label="${esc(q.s)}">${esc(A[q.id]||'')}</textarea>`;
+ case 'contact':return `<span class="lbl">Votre numéro WhatsApp</span><div class="phone"><select id="tel_c" aria-label="Indicatif pays"><option value="">Indicatif du pays…</option>${CODES.map(([c,n])=>`<option value="${c}" ${A.tel_c===c?'selected':''}>${c==='autre'?esc(n):`${esc(n)} (${c})`}</option>`).join('')}</select><input type="text" id="tel_o" placeholder="Indicatif, ex : +44" inputmode="tel" aria-label="Indicatif de votre pays" value="${esc(A.tel_o||'')}" ${A.tel_c==='autre'?'':'hidden'}><input type="tel" id="tel" inputmode="tel" autocomplete="tel-national" placeholder="Numéro, ex : 34 12 345 67" value="${esc(A.tel||'')}" aria-label="Numéro WhatsApp"></div><span class="lbl">E-mail <span style="font-weight:400;color:var(--mute)">(facultatif)</span></span><input type="email" id="email" autocomplete="email" placeholder="vous@exemple.com" value="${esc(A.email||'')}"><div class="err" id="err"></div>`;
+ }
 }
 
-function read(){
- if(step>=S.length)return;
- for(const q of S[step].q){
-  if(q.k==='phone'){for(const k of ['tel_c','tel_o','tel'])A[k]=f.elements[k].value.trim();f.elements.tel_o.hidden=A.tel_c!=='autre'}
-  else if(q.k==='text'||q.k==='area'){A[q.id]=f.elements[q.id].value.trim()}
-  else if(q.k==='radio'){const c=f.querySelector(`input[name="${q.id}"]:checked`);A[q.id]=c?c.value:''}
-  else{A[q.id]=[...f.querySelectorAll(`input[name="${q.id}"]:checked`)].map(i=>i.value)}
-  if(q.extra){A[q.id+'_x']=f.elements[q.id+'_x'].value.trim();const x=document.getElementById('x-'+q.id);if(x)x.hidden=!showExtra(q)}
- }
+function needsButton(q){return q.k!=='cards'||showExtra(q)}
+function navHTML(q){
+ const last=i===Q.length-1;
+ let label=last?'Voir mon récapitulatif':'Continuer';
+ if(q.k==='area'&&!A.mot)label='Passer';
+ if(q.k==='tiles'){const n=(A.envies||[]).length;label=n?`Continuer · ${n} envie${n>1?'s':''}`:'Continuer'}
+ return needsButton(q)?`<div class="navrow"><button class="btn main" type="button" id="next">${label}</button></div>`:'';
+}
+
+function render(dir=1){
+ clearTimeout(timer);react.textContent='';
+ $('back').disabled=i===0;
+ $('barfill').style.width=`${Math.round(Math.min(i,Q.length)/Q.length*100)}%`;
+ $('count').textContent=i<Q.length?`${i+1} / ${Q.length}`:'Terminé';
+ if(i>=Q.length)return recap();
+ const q=Q[i];
+ if(q.k==='range'&&(A[q.id]===undefined||A[q.id]===''))A[q.id]=q.def;
+ if(q.img){ban.src=q.img;ban.hidden=false}else ban.hidden=true;
+ stage.innerHTML=`<div class="scr${dir<0?' backwards':''}"><h2>${esc(q.t(A))}</h2>${q.h?`<p class="hint">${esc(q.h)}</p>`:''}<div class="ui">${ui(q)}</div></div>`;
+ nav.innerHTML=navHTML(q);
  save();
 }
 
-function check(){
- let first=null;
- const flag=(id,msg,el)=>{const e=document.getElementById('e-'+id);e.textContent=msg;e.classList.toggle('on',!!msg);if(msg&&!first)first=el};
- for(const q of S[step].q){
-  if(!q.req)continue;
-  if(q.k==='phone'){
-   const digits=(A.tel||'').replace(/\D/g,'');
-   let m='';
-   if(!A.tel_c)m='Choisissez l’indicatif de votre pays.';
-   else if(A.tel_c==='autre'&&!/^\+?\d{1,4}$/.test(A.tel_o))m='Indiquez l’indicatif de votre pays, par exemple +44.';
-   else if(digits.length<6)m='Indiquez votre numéro WhatsApp complet.';
-   flag('tel',m,!A.tel_c?f.elements.tel_c:A.tel_c==='autre'&&!/^\+?\d{1,4}$/.test(A.tel_o)?f.elements.tel_o:f.elements.tel);
-  } else flag(q.id,A[q.id]?'':'Merci de remplir ce champ.',f.elements[q.id]);
- }
- if(first)first.focus();
- return !first;
-}
+function refreshNav(){if(i<Q.length)nav.innerHTML=navHTML(Q[i])}
+function go(n,dir=1){i=Math.max(0,Math.min(n,Q.length));render(dir);quiz.scrollIntoView({behavior:'smooth',block:'start'})}
 
-// Message WhatsApp court : l'essentiel + le lien vers la fiche complète
+function validate(){
+ const q=Q[i],err=$('err');
+ if(q.k==='text'&&q.req&&!A[q.id]){err.textContent='Merci d’indiquer votre prénom et votre nom.';$('in').focus();return false}
+ if(q.k==='contact'){
+  const d=(A.tel||'').replace(/\D/g,'');let m='',el=null;
+  if(!A.tel_c){m='Choisissez l’indicatif de votre pays.';el=$('tel_c')}
+  else if(A.tel_c==='autre'&&!/^\+?\d{1,4}$/.test(A.tel_o||'')){m='Indiquez l’indicatif de votre pays, par exemple +44.';el=$('tel_o')}
+  else if(d.length<6){m='Indiquez votre numéro WhatsApp complet.';el=$('tel')}
+  if(m){err.textContent=m;el.focus();return false}
+ }
+ return true;
+}
+function next(){if(validate())go(i+1)}
+
+// Toucher une carte : on enregistre, petite réaction, et on passe tout seul
+stage.addEventListener('click',e=>{
+ const b=e.target.closest('[data-v]');if(!b||i>=Q.length)return;
+ const q=Q[i],v=b.dataset.v;
+ if(q.k==='cards'){
+  A[q.id]=v;stage.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  const ex=$('extra');if(ex)ex.hidden=!showExtra(q);
+  const r=q.r&&q.r[v];react.textContent=r||'';save();refreshNav();
+  if(showExtra(q)){setTimeout(()=>$('x')?.focus(),50);return}
+  clearTimeout(timer);timer=setTimeout(()=>go(i+1),r?900:380);
+ } else {
+  const arr=A[q.id]=Array.isArray(A[q.id])?A[q.id]:[];
+  const k=arr.indexOf(v);if(k<0)arr.push(v);else arr.splice(k,1);
+  b.setAttribute('aria-pressed',k<0);
+  const ex=$('extra');if(ex)ex.hidden=!showExtra(q);
+  if(q.k==='tiles'&&k<0)react.textContent=['Très bon choix.','Excellent goût !','On note.','Ça va vous plaire.'][arr.length%4];
+  save();refreshNav();
+ }
+});
+stage.addEventListener('input',e=>{
+ const q=Q[i],t=e.target;if(!q)return;
+ if(t.id==='x')A[q.id+'_x']=t.value.trim();
+ else if(t.id==='in'){if(q.k==='when')A.quand=t.value.trim();else A[q.id]=t.value.trim();if(q.k==='area')refreshNav()}
+ else if(t.id==='rg'){
+  if(q.k==='when'){A.nuits=+t.value;$('bigv').textContent=`${A.nuits} nuits`;react.textContent=A.nuits>=10?'Un vrai grand voyage !':A.nuits<=3?'Un séjour express, efficace.':''}
+  else{A[q.id]=+t.value;$('bigv').textContent=q.L[+t.value][0];$('desc').textContent=q.L[+t.value][1]}
+ }
+ else if(['tel_c','tel_o','tel','email'].includes(t.id)){A[t.id]=t.value.trim();if(t.id==='tel_c')$('tel_o').hidden=A.tel_c!=='autre';$('err').textContent=''}
+ if($('err')&&q.k==='text')$('err').textContent='';
+ save();
+});
+stage.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();next()}});
+
+// Message WhatsApp court + lien vers la fiche complète
 function text(link){
- const key=['nom','tel','dates','avec','budget','accomp'];
- const Q=S.flatMap(s=>s.q);
+ const key=['nom','tel','quand','avec','budget','accomp'];
  const pick=link?Q.filter(q=>key.includes(q.id)):Q;
  let t='*Nouvelle demande · Dubaï sur mesure*\n\n';
- for(const q of pick){const v=val(q);if(v)t+=`*${q.s}* : ${v}\n`}
+ for(const q of pick){const v=V(A,q);if(v)t+=`*${q.s}* : ${v}\n`}
  if(link)t+=`\nFiche complète (PDF) :\n${link}`;
  return t;
 }
-
 let msg='';
 async function buildLink(){
- const wa=document.getElementById('wa');
  let link='';
- if(HOSTED){
-  try{
-   const d={...A,_d:new Date().toLocaleDateString('fr-FR')};
-   for(const k in d)if(d[k]===''||(Array.isArray(d[k])&&!d[k].length))delete d[k];
-   link=new URL('fiche.html',location.href).href+'#'+await pack(d);
-  }catch(e){link=''}
- }
+ if(HOSTED){try{const d={...A,_d:new Date().toLocaleDateString('fr-FR')};for(const k in d)if(d[k]===''||(Array.isArray(d[k])&&!d[k].length))delete d[k];link=new URL('fiche.html',location.href).href+'#'+await pack(d)}catch(e){link=''}}
  msg=text(link);
- if(wa)wa.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+ const wa=$('wa');if(wa)wa.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 }
 
-function render(){
- prog.innerHTML=S.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
- if(step<S.length){
-  const s=S[step];
-  ban.src=`${s.img}.jpg`;ban.hidden=false;
-  f.innerHTML=`<div class="stepno">Étape ${step+1} sur ${S.length}</div><h2>${esc(s.t)}</h2><p class="lede">${esc(s.l)}</p>${s.q.map(field).join('')}`;
-  nav.innerHTML=`<div class="navrow">${step?'<button class="btn ghost" type="button" id="prev">Retour</button>':''}<button class="btn main" type="button" id="next">${step===S.length-1?'Voir mon récapitulatif':'Continuer'}</button></div>`;
- } else {
-  ban.hidden=true;
-  const lines=S.flatMap((s,i)=>s.q.map(q=>[q.t,val(q),i])).filter(r=>r[1]);
-  f.innerHTML=`<div class="stepno">Dernière étape</div><h2>Votre récapitulatif</h2><p class="lede">Vérifiez vos réponses, puis envoyez-les-nous sur WhatsApp en un geste.</p><ul class="sum">${lines.map(([t,v,i])=>`<li><b>${esc(t)}</b>${esc(v)} <button type="button" data-go="${i}">modifier</button></li>`).join('')}</ul>`;
-  nav.innerHTML=`<div class="navrow"><a class="btn wa" id="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a></div><div class="navrow" style="margin-top:10px"><button class="btn ghost" type="button" id="prev">Retour</button><button class="btn ghost" type="button" id="copy" style="flex:1">Copier mes réponses</button></div><p class="note">WhatsApp ne s’ouvre pas ? Copiez vos réponses et envoyez-les au +261 38 71 638 98.</p>`;
-  buildLink();
- }
+function recap(){
+ ban.src='palm.jpg';ban.hidden=false;
+ const rows=Q.map((q,n)=>[q.s,V(A,q),n]).filter(r=>r[1]);
+ stage.innerHTML=`<div class="scr done"><div class="seal" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 64 64"><path d="M15 33 49 18 40 48 32 39Z" fill="#e8cf8f"/><path d="M32 39 49 18 31 46Z" fill="#b8913f"/></svg></div><h2>Merci${first()?' '+esc(first()):''} !</h2><p class="hint">Vérifiez vos réponses, puis envoyez-les-nous sur WhatsApp en un geste.</p></div><ul class="sum">${rows.map(([s,v,n])=>`<li><span><b>${esc(s)}</b>${esc(v)}</span><button type="button" data-edit="${n}">modifier</button></li>`).join('')}</ul>`;
+ nav.innerHTML=`<div class="navrow"><a class="btn wa" id="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a></div><div class="navrow" style="margin-top:10px"><button class="btn ghost" type="button" id="copy">Copier mes réponses</button></div><p class="note">WhatsApp ne s’ouvre pas ? Copiez vos réponses et envoyez-les au +261 38 71 638 98.</p>`;
+ react.textContent='Nous revenons vers vous très vite avec une proposition sur mesure.';
+ buildLink();
 }
 
-function go(n){step=n;save();render();card.scrollIntoView({behavior:'smooth',block:'start'})}
-
-f.addEventListener('change',read);
-f.addEventListener('input',read);
-f.addEventListener('submit',e=>e.preventDefault());
-f.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+stage.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)go(+b.dataset.edit,-1)});
 nav.addEventListener('click',async e=>{
  const id=e.target.closest('button,a')?.id;
- if(id==='next'){read();if(check())go(step+1)}
- if(id==='prev'){read();go(step-1)}
+ if(id==='next')next();
  if(id==='copy'){try{await navigator.clipboard.writeText(msg||text(''));e.target.textContent='Copié ✓'}catch(err){e.target.textContent='Copie impossible'}}
 });
+$('back').addEventListener('click',()=>go(i-1,-1));
+$('start').addEventListener('click',()=>{quiz.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>stage.querySelector('input,button')?.focus({preventScroll:true}),500)});
 render();
 }
 </script>

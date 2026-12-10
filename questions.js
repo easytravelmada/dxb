@@ -1,54 +1,40 @@
-// Questions du formulaire — partagées par index.html (formulaire) et fiche.html (fiche client PDF)
+// Questions — partagées par index.html (formulaire) et fiche.html (fiche client PDF)
 window.QV = (() => {
 const WA = '261387163898';
 const CODES = [['+261','Madagascar'],['+971','Émirats arabes unis'],['+33','France'],['+230','Maurice'],['+262','La Réunion / Mayotte'],['+269','Comores'],['+248','Seychelles'],['+32','Belgique'],['+41','Suisse'],['+1','Canada / USA'],['+27','Afrique du Sud'],['+86','Chine'],['autre','Autre pays']];
-const S = [
-{t:'Votre projet',img:'plage',l:'Faisons connaissance : qui part, quand, et pour quelle occasion.',q:[
- {id:'nom',s:'Nom',k:'text',t:'Prénom et nom',req:1,ph:'Ex : Hanta Rakoto'},
- {id:'tel',s:'WhatsApp',k:'phone',t:'Votre numéro WhatsApp',req:1,h:'Choisissez d’abord l’indicatif de votre pays'},
- {id:'email',s:'E-mail',k:'text',opt:1,t:'Votre e-mail',ph:'Ex : hanta@gmail.com'},
- {id:'dates',s:'Dates',k:'text',t:'Dates ou période souhaitée, et durée du séjour',ph:'Ex : fin mars, 7 nuits'},
- {id:'avec',s:'Voyage',k:'radio',t:'Avec qui voyagez-vous ?',o:['En couple','En famille','Entre amis','Seul(e)'],extra:{on:'En famille',ph:'Âge des enfants'}},
- {id:'resa',s:'Réservations',k:'radio',t:'Avez-vous déjà réservé vos vols et votre hébergement ?',o:['Oui, tout est réservé','Seulement les vols','Pas encore'],extra:{on:['Oui, tout est réservé','Seulement les vols'],ph:'Quartier ou nom de l’hôtel (si vous le connaissez)'}},
- {id:'premiere',s:'1re fois à Dubaï',k:'radio',t:'Est-ce votre première fois à Dubaï ?',o:['Oui, première découverte','Non, j’y suis déjà allé(e)']},
- {id:'occasion',s:'Occasion',k:'check',t:'Quelle est l’occasion du voyage ?',o:['Vacances','Anniversaire','Lune de miel','Découverte','Shopping','Repos','Événement particulier'],extra:{on:'Événement particulier',ph:'Lequel ?'}}
-]},
-{t:'Votre style',img:'quad',l:'Votre façon de voyager et votre rythme idéal.',q:[
- {id:'facon',s:'Style',k:'check',col:1,t:'Votre façon de voyager',h:'Plusieurs choix possibles',o:['Découvrir un maximum de lieux incontournables','Prendre le temps et profiter sans courir','Privilégier le luxe et les expériences exclusives','Optimiser le budget avec de bons plans','Sortir des sentiers battus, côté authentique']},
- {id:'rythme',s:'Rythme',k:'radio',col:1,t:'Quel rythme sur place ?',o:['Programme bien rempli','Équilibre entre visites et détente','Surtout du repos, quelques sorties']},
- {id:'moment',s:'Matin ou soir',k:'radio',t:'Plutôt du matin ou du soir ?',o:['Plutôt du matin','Plutôt du soir','Les deux selon les jours']},
- {id:'groupe',s:'Groupe ou privé',k:'radio',col:1,t:'Activités en groupe ou expériences privées ?',o:['En groupe (convivial et économique)','Privées (sur mesure et intimiste)','Un mélange des deux']}
-]},
-{t:'Vos envies',img:'desert',l:'Ce qui vous fait rêver… et ce que vous préférez éviter.',q:[
- {id:'attire',s:'Envies',k:'tiles',t:'Qu’est-ce qui vous attire le plus à Dubaï ?',h:'Touchez toutes les images qui vous parlent',o:[['palm','Monuments et panoramas'],['desert','Désert et safari'],['jetski','Mer et sensations fortes'],['plage','Plage, beach clubs et brunchs'],['shopping','Shopping'],['souk','Vieux Dubaï et souks'],['jardin','Parcs et jardins'],['photo','Photos et souvenirs']]},
- {id:'absolu',s:'À faire absolument',k:'area',opt:1,t:'Les lieux ou activités à faire absolument',ph:'Ex : Burj Khalifa au coucher du soleil, safari dans le désert…'},
- {id:'eviter',s:'À éviter',k:'area',opt:1,t:'Des activités à éviter ?',ph:'Ex : pas de hauteur, pas de bateau…'},
- {id:'contraintes',s:'Contraintes',k:'area',opt:1,t:'Restrictions alimentaires ou contraintes (mobilité, peur du vide…)',ph:'Ex : halal, végétarien, poussette…'},
- {id:'shooting',s:'Shooting',k:'radio',t:'Un shooting photo ou vidéo pendant le séjour ?',o:['Oui, avec plaisir','Non, merci','À voir selon les options']}
-]},
-{t:'Votre budget',img:'jetski',l:'Pour vous proposer ce qui compte vraiment pour vous.',q:[
- {id:'budget',s:'Budget / pers.',k:'radio',col:1,t:'Budget sur place par personne (hors vols et hôtel)',o:['Moins de 500 €','Entre 500 € et 1 000 €','Entre 1 000 € et 2 000 €','Plus de 2 000 €','Pas encore défini']},
- {id:'investir',s:'Investir / économiser',k:'area',opt:1,t:'Où mettre plus, où économiser ?',ph:'Ex : je veux un beau dîner, mais économiser sur les transports'},
- {id:'formule',s:'Formule',k:'radio',col:1,t:'Plutôt beaucoup d’activités ou quelques moments d’exception ?',o:['Multiplier les activités accessibles','Miser sur 2 ou 3 expériences d’exception','Un équilibre entre les deux']}
-]},
-{t:'Notre accompagnement',img:'jardin',l:'Choisissez jusqu’où vous voulez qu’on vous accompagne.',q:[
- {id:'accomp',s:'Accompagnement',k:'check',col:1,t:'Comment souhaitez-vous être accompagné(e) ?',h:'Plusieurs choix possibles',o:['Un itinéraire personnalisé (je réserve moi-même)','L’organisation et la réservation de tout','Un accompagnement et des conseils sur place']},
- {id:'questions',s:'Questions',k:'area',opt:1,t:'Vos questions ou inquiétudes pour ce voyage',ph:'Visa, tenue, budget, sécurité… posez-nous tout !'},
- {id:'souvenirs',s:'3 souvenirs',k:'area',t:'La touche finale : 3 souvenirs que vous voulez ramener de Dubaï',ph:'Ex : voir la ville d’en haut, une nuit dans le désert, une belle photo de famille'}
-]}
+const RYTHME = [['Cool','Beaucoup de repos, quelques belles sorties.'],['Équilibré','Des visites le matin, du temps pour soi l’après-midi.'],['À fond','On veut tout voir, du matin jusqu’au soir !']];
+const STYLE = [['100 % bons plans','Le meilleur de Dubaï sans exploser le budget.'],['Plutôt bons plans','Malin, avec un ou deux petits plaisirs.'],['Équilibré','Un bon mélange de bons plans et de moments d’exception.'],['Plutôt confort','On se fait plaisir, avec quelques expériences haut de gamme.'],['Luxe et exclusif','Le Dubaï cinq étoiles, sans compromis.']];
+// k: text | cards (un choix, passe tout seul) | chips (plusieurs choix) | tiles (photos) | when | range | area | contact
+const Q = [
+ {id:'nom',g:'Le voyageur',s:'Nom',k:'text',img:'plage.jpg',t:()=>'Pour commencer, comment vous appelez-vous ?',ph:'Prénom et nom',req:1},
+ {id:'avec',g:'Le voyageur',s:'Voyage',k:'cards',img:'jetski.jpg',t:A=>`Enchantée${A.nom?', '+A.nom.split(' ')[0]:''} ! Avec qui partez-vous ?`,o:[['En couple','À deux, en amoureux'],['En famille','Avec les enfants'],['Entre amis','En bande'],['Seul(e)','En solo, à mon rythme']],extra:{on:'En famille',ph:'Âge des enfants (ex : 5 et 9 ans)'},r:{'En couple':'Dubaï à deux, c’est magique.','Entre amis':'Ça promet de beaux souvenirs !','Seul(e)':'Le solo à Dubaï, c’est simple et sûr.'}},
+ {id:'quand',g:'Le séjour',s:'Dates',k:'when',img:'palm.jpg',t:()=>'Quand rêvez-vous de partir ?',ph:'Ex : fin mars, vacances de Pâques…'},
+ {id:'premiere',g:'Le séjour',s:'1re fois à Dubaï',k:'cards',img:'burj.jpg',t:()=>'C’est votre première fois à Dubaï ?',o:[['Oui, première fois','Tout est à découvrir'],['Non, j’y suis déjà allé(e)','Je veux voir autre chose']],r:{'Oui, première fois':'Vous allez adorer, on vous montre l’essentiel.','Non, j’y suis déjà allé(e)':'On vous prépare des pépites hors des sentiers battus.'}},
+ {id:'occasion',g:'Le séjour',s:'Occasion',k:'chips',img:'jardin.jpg',t:()=>'C’est pour quelle occasion ?',h:'Plusieurs choix possibles',o:['Vacances','Anniversaire','Lune de miel','Découverte','Shopping','Repos','Autre événement'],extra:{on:'Autre événement',ph:'Lequel ?'}},
+ {id:'envies',g:'Les envies',s:'Envies',k:'tiles',t:()=>'Qu’est-ce qui vous fait rêver ?',h:'Touchez toutes les photos qui vous parlent',o:[['palm','Monuments et panoramas'],['desert','Désert et safari'],['jetski','Mer et sensations fortes'],['plage','Plage, beach clubs et brunchs'],['shopping','Shopping'],['souk','Vieux Dubaï et souks'],['jardin','Parcs et jardins'],['photo','Shooting photo et souvenirs']]},
+ {id:'rythme',g:'Les envies',s:'Rythme',k:'range',img:'quad.jpg',t:()=>'Quel rythme sur place ?',L:RYTHME,def:1},
+ {id:'style',g:'Les envies',s:'Style',k:'range',img:'shopping.jpg',t:()=>'Bons plans ou grand luxe ?',L:STYLE,def:2},
+ {id:'groupe',g:'Les envies',s:'Groupe ou privé',k:'cards',img:'desert.jpg',t:()=>'Pour les activités, vous préférez…',o:[['En groupe','Convivial et économique'],['En privé','Sur mesure et intimiste'],['Un mélange des deux','Selon les activités']]},
+ {id:'budget',g:'Budget et organisation',s:'Budget / pers.',k:'cards',img:'souk.jpg',t:()=>'Votre budget sur place, par personne ?',h:'Hors vols et hôtel',o:[['Moins de 500 €',''],['500 à 1 000 €',''],['1 000 à 2 000 €',''],['Plus de 2 000 €',''],['Pas encore défini','On en parle ensemble']]},
+ {id:'resa',g:'Budget et organisation',s:'Réservations',k:'cards',img:'plage.jpg',t:()=>'Vols et hôtel, c’est déjà réservé ?',o:[['Tout est réservé','Vols et hôtel'],['Seulement les vols','Il manque l’hôtel'],['Rien encore','On peut s’en occuper']],extra:{on:['Tout est réservé','Seulement les vols'],ph:'Quartier ou hôtel, si vous le connaissez (facultatif)',opt:1},r:{'Rien encore':'Parfait, on peut tout organiser pour vous.'}},
+ {id:'accomp',g:'Budget et organisation',s:'Accompagnement',k:'cards',img:'burj.jpg',t:()=>'Jusqu’où voulez-vous qu’on vous accompagne ?',o:[['Itinéraire sur mesure','On vous conseille, vous réservez'],['Organisation complète','On réserve tout pour vous'],['Tout compris + présence sur place','Notre équipe vous suit pendant le séjour']]},
+ {id:'mot',g:'Budget et organisation',s:'Un dernier mot',k:'area',img:'photo.jpg',t:()=>'Un dernier mot ?',h:'Un incontournable, une chose à éviter, un régime alimentaire, une question… (facultatif)',ph:'Ex : je veux voir Burj Khalifa au coucher du soleil, j’ai le vertige, nous mangeons halal…'},
+ {id:'tel',g:'Contact',s:'WhatsApp',k:'contact',img:'jardin.jpg',t:A=>`Dernière étape${A.nom?', '+A.nom.split(' ')[0]:''} : où vous envoyer votre proposition ?`,req:1}
 ];
-const Q = S.flatMap(s => s.q);
+const G = [...new Set(Q.map(q => q.g))];
+const S = G.map(g => ({t:g, q:Q.filter(q => q.g === g)}));
 const has = (A, id, v) => { const x = A[id]; return Array.isArray(x) ? x.includes(v) : x === v; };
 const showExtra = (A, q) => !!q.extra && [].concat(q.extra.on).some(v => has(A, q.id, v));
 const code = A => A.tel_c === 'autre' ? (A.tel_o || '').replace(/^\+?/, '+') : (A.tel_c || '');
 const phone = A => { const n = (A.tel || '').replace(/[^\d]/g, '').replace(/^0+/, ''); return n ? `${code(A)} ${n}`.trim() : ''; };
 function val(A, q) {
-  if (q.k === 'phone') return phone(A);
+  if (q.k === 'contact') return phone(A) + (A.email ? ` · ${A.email}` : '');
+  if (q.k === 'when') { const n = +A.nuits || 0; return [A.quand, n ? `${n} nuits` : ''].filter(Boolean).join(' · '); }
+  if (q.k === 'range') { const i = A[q.id]; return i === undefined || i === '' ? '' : q.L[+i][0]; }
   let v = A[q.id]; if (Array.isArray(v)) v = v.join(', ');
   if (showExtra(A, q) && A[q.id + '_x']) v += ` (${A[q.id + '_x']})`;
   return v || '';
 }
-// Encodage compact des réponses pour le lien de la fiche (deflate + base64url)
 const b64 = u8 => { let s = ''; for (const c of u8) s += String.fromCharCode(c); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const unb64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); const b = atob(s); return Uint8Array.from(b, c => c.charCodeAt(0)); };
 async function pack(obj) {
@@ -63,5 +49,5 @@ async function unpack(str) {
   if (kind === 'z') { const out = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer(); return JSON.parse(new TextDecoder().decode(out)); }
   return JSON.parse(new TextDecoder().decode(u8));
 }
-return { WA, CODES, S, Q, has, showExtra, val, phone, pack, unpack };
+return { WA, CODES, Q, S, has, showExtra, val, phone, pack, unpack };
 })();
