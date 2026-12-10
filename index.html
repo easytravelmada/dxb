@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre Dubaï sur mesure</title>
+<meta name="claude:search" content="Questionnaire voyageur en ligne pour préparer un séjour sur mesure à Dubaï. Le voyageur répond étape par étape depuis son téléphone (profil, style, envies, budget, accompagnement), puis envoie ses réponses par WhatsApp. Grandes photos de Dubaï : Burj Khalifa, désert, plage, souks, Palm ; couleurs bleu marine et or. Formulaire multi-étapes, type sondage ou fiche client d'agence de voyage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, haut de gamme mais simple, on parle au voyageur
+   IDEA: une carte d'embarquement qu'on remplit étape par étape, de Tana à Dubaï
+   PICTURE: Dubaï au coucher du soleil — tours, voile, dunes, reflets sur le Golfe
+   COLOUR and TYPE: bleu marine profond et or, fond ivoire; Playfair Display + Montserrat
+   LAYOUT: une colonne calme, une étape par écran, barre de progression, boutons pleine largeur au pouce */
+:root{color-scheme:light dark;--bg:light-dark(#f8f5ee,#0a1428);--card:light-dark(#fff,#111f3a);--ink:light-dark(#0f1d3a,#f3ecdc);--mute:light-dark(#5d6680,#a8b0c4);--sea:light-dark(#0f1d3a,#d4b064);--sand:light-dark(#efe3c6,#2a2a2a);--coral:light-dark(#b8913f,#d4b064);--gold:#c9a24a;--line:light-dark(#e7e0cf,#233457)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;color:#fff;overflow:hidden;min-height:clamp(380px,62vh,560px);display:flex;align-items:flex-end;background:#0f1d3a}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;animation:zoom 14s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,45,.25) 0%,rgba(10,20,45,0) 30%,rgba(10,20,45,.85) 100%)}
+.hero .txt{position:relative;z-index:1;padding:clamp(20px,5vw,48px) max(5vw,18px) 60px;max-width:640px;margin:0 auto;width:100%}
+.brand{font-size:14px;font-weight:600;display:inline-block;color:#e8cf8f;border:1px solid rgba(232,207,143,.7);background:rgba(10,20,45,.35);backdrop-filter:blur(6px);padding:6px 14px;border-radius:999px}
+.hero h1::after{content:"";display:block;width:64px;height:2px;background:#d4b064;margin-top:14px}
+.hero h1{font-size:clamp(38px,9vw,56px);margin:12px 0 8px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero p{margin:0;max-width:32ch;font-size:17px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:none}}
+</style>
+<header class="hero">
+  <img class="bg" src="img/burj.jpg" alt="Burj Khalifa et la fontaine de Dubaï">
+  <div class="txt">
+    <div class="brand">Easy Travel × Dubaï Bons Plans</div>
+    <h1>Votre Dubaï sur mesure</h1>
+    <p>Quelques questions, environ 3 minutes, et on vous prépare un séjour qui vous ressemble.</p>
+  </div>
+</header>
+
+<style>
+main{max-width:640px;margin:-28px auto 0;padding:0 14px 48px;position:relative}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,5vw,32px);box-shadow:0 12px 40px rgba(40,30,20,.12);border:1px solid var(--line)}
+.ban{display:block;width:calc(100% + 2*clamp(20px,5vw,32px));max-width:none;margin:calc(-1*clamp(20px,5vw,32px)) calc(-1*clamp(20px,5vw,32px)) 18px;aspect-ratio:16/7;object-fit:cover}
+.card{overflow:hidden}.ban[hidden]{display:none}
+.prog{display:flex;gap:6px;margin-bottom:18px}
+.prog i{flex:1;height:6px;border-radius:6px;background:var(--line);transition:background .3s}
+.prog i.on{background:var(--gold)}
+.stepno{font-size:14px;color:var(--coral);font-weight:600}
+.card h2{font-size:clamp(28px,6vw,34px);margin:4px 0 6px;color:var(--sea)}
+.lede{color:var(--mute);margin:0 0 18px;font-size:16px}
+.q{margin:22px 0 0;border:0;padding:0}
+.q legend,.q label.ql{display:block;font-weight:600;margin-bottom:4px;padding:0}
+.hint{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-bottom:10px}
+.opt{font-weight:400;color:var(--mute);font-size:14px}
+input[type=text],textarea{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--sea);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;min-height:46px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;line-height:1.25;transition:.15s}
+.chip input:checked+span{background:#0f1d3a;border-color:var(--gold);color:#f3e2b3;box-shadow:inset 0 0 0 1px var(--gold)}
+.chip input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+.chips.col .chip{flex:1 1 100%}
+.chips.col .chip span{border-radius:14px}
+.extra{margin-top:10px}
+.phone{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.phone select{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px;color:var(--ink)}
+.phone input[hidden]{display:none}
+@media(min-width:520px){.phone{grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr)}.phone #tel_o:not([hidden])~#tel{grid-column:1/-1}}
+.err{color:var(--coral);font-size:14px;margin-top:6px;display:none}
+.err.on{display:block}
+</style>
+<main>
+  <div class="card" id="card">
+    <img class="ban" id="ban" alt="">
+    <div class="prog" id="prog"></div>
+    <form id="f" novalidate></form>
+    <div id="nav"></div>
+  </div>
+</main>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{position:relative;border-radius:16px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:var(--bg)}
+.tile input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:2}
+.tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.tile b{display:block;padding:8px 10px 10px;font-weight:500;font-size:15px;line-height:1.25}
+.tile:has(input:checked){border-color:var(--gold)}
+.tile:has(input:checked) b{background:#0f1d3a;color:#f3e2b3}
+.tile:has(input:focus-visible){outline:3px solid var(--coral)}
+.tick{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#0f1d3a;display:none;place-items:center;font-weight:700;font-size:15px}
+.tile:has(input:checked) .tick{display:grid}
+.navrow{display:flex;gap:10px;margin-top:26px}
+.btn{flex:1;min-height:52px;border-radius:14px;border:0;font-weight:600;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:0 16px;text-align:center}
+.btn.main{background:linear-gradient(135deg,#d9b866,#b8913f);color:#0f1d3a}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);flex:0 0 auto;color:var(--ink)}
+.btn.wa{background:#1f9d55;color:#fff}
+.sum{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.sum li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum li b{display:block;font-weight:500;color:var(--mute);font-size:14px}
+.sum button{background:none;border:0;color:var(--sea);font-size:14px;padding:4px 0;cursor:pointer;text-decoration:underline}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.done{text-align:center}
+.done svg{width:120px;height:120px}
+footer{text-align:center;color:#a8b0c4;font-size:14px;padding:36px 16px 44px;background:#0f1d3a;border-top:2px solid var(--gold)}
+footer strong{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-style:italic;font-size:20px;color:#e8cf8f;display:block;margin-bottom:6px}
+</style>
+<footer>
+  <strong>Dubaï selon vos envies. Dubaï à votre manière.</strong>
+  Easy Travel × Dubaï Bons Plans · WhatsApp +261 38 71 638 98 · Dubaï +971 55 184 4385
+</footer>
+
+<script src="questions.js"></script>
+<script>
+{
+const {WA,CODES,S,has:H,showExtra:SX,val:V,phone,pack}=window.QV;
+const KEY='etdbp-questionnaire-v2';
+const HOSTED=/^https?:$/.test(location.protocol)&&!/claude/i.test(location.hostname);
+const ban=document.getElementById('ban'),f=document.getElementById('f'),nav=document.getElementById('nav'),prog=document.getElementById('prog'),card=document.getElementById('card');
+let A={},step=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){A=s.a||{};step=Math.min(s.s||0,S.length)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:A,s:step}))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const has=(id,v)=>H(A,id,v),showExtra=q=>SX(A,q),val=q=>V(A,q);
+
+function field(q){
+ const lab=`${esc(q.t)}${q.opt?' <span class="opt">(facultatif)</span>':''}`;
+ const hint=q.h?`<span class="hint">${esc(q.h)}</span>`:'';
+ if(q.k==='phone')return `<div class="q"><label class="ql" for="tel">${lab}</label>${hint}<div class="phone"><select id="tel_c" name="tel_c" aria-label="Indicatif pays"><option value="">Indicatif…</option>${CODES.map(([c,n])=>`<option value="${c}" ${A.tel_c===c?'selected':''}>${c==='autre'?esc(n):`${esc(n)} (${c})`}</option>`).join('')}</select><input type="text" id="tel_o" name="tel_o" placeholder="+…" inputmode="tel" aria-label="Indicatif de votre pays" value="${esc(A.tel_o||'')}" ${A.tel_c==='autre'?'':'hidden'}><input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel-national" placeholder="Ex : 34 12 345 67" value="${esc(A.tel||'')}"></div><div class="err" id="e-tel"></div></div>`;
+ if(q.k==='text')return `<div class="q"><label class="ql" for="${q.id}">${lab}</label><input type="text" id="${q.id}" name="${q.id}" placeholder="${esc(q.ph||'')}" value="${esc(A[q.id]||'')}"><div class="err" id="e-${q.id}">Merci de remplir ce champ.</div></div>`;
+ if(q.k==='area')return `<div class="q"><label class="ql" for="${q.id}">${lab}</label>${hint}<textarea id="${q.id}" name="${q.id}" placeholder="${esc(q.ph||'')}">${esc(A[q.id]||'')}</textarea></div>`;
+ if(q.k==='tiles')return `<fieldset class="q"><legend>${lab}</legend>${hint}<div class="tiles">${q.o.map(([k,n])=>`<label class="tile"><input type="checkbox" name="${q.id}" value="${esc(n)}" ${has(q.id,n)?'checked':''}><img src="img/${k}.jpg" alt="" loading="lazy"><span class="tick">✓</span><b>${esc(n)}</b></label>`).join('')}</div></fieldset>`;
+ const type=q.k==='check'?'checkbox':'radio';
+ const ex=q.extra?`<div class="extra" id="x-${q.id}" ${showExtra(q)?'':'hidden'}><input type="text" name="${q.id}_x" aria-label="${esc(q.extra.ph)}" placeholder="${esc(q.extra.ph)}" value="${esc(A[q.id+'_x']||'')}"></div>`:'';
+ return `<fieldset class="q"><legend>${lab}</legend>${hint}<div class="chips${q.col?' col':''}">${q.o.map(o=>`<label class="chip"><input type="${type}" name="${q.id}" value="${esc(o)}" ${has(q.id,o)?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div>${ex}</fieldset>`;
+}
+
+function read(){
+ if(step>=S.length)return;
+ for(const q of S[step].q){
+  if(q.k==='phone'){for(const k of ['tel_c','tel_o','tel'])A[k]=f.elements[k].value.trim();f.elements.tel_o.hidden=A.tel_c!=='autre'}
+  else if(q.k==='text'||q.k==='area'){A[q.id]=f.elements[q.id].value.trim()}
+  else if(q.k==='radio'){const c=f.querySelector(`input[name="${q.id}"]:checked`);A[q.id]=c?c.value:''}
+  else{A[q.id]=[...f.querySelectorAll(`input[name="${q.id}"]:checked`)].map(i=>i.value)}
+  if(q.extra){A[q.id+'_x']=f.elements[q.id+'_x'].value.trim();const x=document.getElementById('x-'+q.id);if(x)x.hidden=!showExtra(q)}
+ }
+ save();
+}
+
+function check(){
+ let first=null;
+ const flag=(id,msg,el)=>{const e=document.getElementById('e-'+id);e.textContent=msg;e.classList.toggle('on',!!msg);if(msg&&!first)first=el};
+ for(const q of S[step].q){
+  if(!q.req)continue;
+  if(q.k==='phone'){
+   const digits=(A.tel||'').replace(/\D/g,'');
+   let m='';
+   if(!A.tel_c)m='Choisissez l’indicatif de votre pays.';
+   else if(A.tel_c==='autre'&&!/^\+?\d{1,4}$/.test(A.tel_o))m='Indiquez l’indicatif de votre pays, par exemple +44.';
+   else if(digits.length<6)m='Indiquez votre numéro WhatsApp complet.';
+   flag('tel',m,!A.tel_c?f.elements.tel_c:A.tel_c==='autre'&&!/^\+?\d{1,4}$/.test(A.tel_o)?f.elements.tel_o:f.elements.tel);
+  } else flag(q.id,A[q.id]?'':'Merci de remplir ce champ.',f.elements[q.id]);
+ }
+ if(first)first.focus();
+ return !first;
+}
+
+// Message WhatsApp court : l'essentiel + le lien vers la fiche complète
+function text(link){
+ const key=['nom','tel','dates','avec','budget','accomp'];
+ const Q=S.flatMap(s=>s.q);
+ const pick=link?Q.filter(q=>key.includes(q.id)):Q;
+ let t='*Nouvelle demande · Dubaï sur mesure*\n\n';
+ for(const q of pick){const v=val(q);if(v)t+=`*${q.s}* : ${v}\n`}
+ if(link)t+=`\nFiche complète (PDF) :\n${link}`;
+ return t;
+}
+
+let msg='';
+async function buildLink(){
+ const wa=document.getElementById('wa');
+ let link='';
+ if(HOSTED){
+  try{
+   const d={...A,_d:new Date().toLocaleDateString('fr-FR')};
+   for(const k in d)if(d[k]===''||(Array.isArray(d[k])&&!d[k].length))delete d[k];
+   link=new URL('fiche.html',location.href).href+'#'+await pack(d);
+  }catch(e){link=''}
+ }
+ msg=text(link);
+ if(wa)wa.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+
+function render(){
+ prog.innerHTML=S.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+ if(step<S.length){
+  const s=S[step];
+  ban.src=`img/${s.img}.jpg`;ban.hidden=false;
+  f.innerHTML=`<div class="stepno">Étape ${step+1} sur ${S.length}</div><h2>${esc(s.t)}</h2><p class="lede">${esc(s.l)}</p>${s.q.map(field).join('')}`;
+  nav.innerHTML=`<div class="navrow">${step?'<button class="btn ghost" type="button" id="prev">Retour</button>':''}<button class="btn main" type="button" id="next">${step===S.length-1?'Voir mon récapitulatif':'Continuer'}</button></div>`;
+ } else {
+  ban.hidden=true;
+  const lines=S.flatMap((s,i)=>s.q.map(q=>[q.t,val(q),i])).filter(r=>r[1]);
+  f.innerHTML=`<div class="stepno">Dernière étape</div><h2>Votre récapitulatif</h2><p class="lede">Vérifiez vos réponses, puis envoyez-les-nous sur WhatsApp en un geste.</p><ul class="sum">${lines.map(([t,v,i])=>`<li><b>${esc(t)}</b>${esc(v)} <button type="button" data-go="${i}">modifier</button></li>`).join('')}</ul>`;
+  nav.innerHTML=`<div class="navrow"><a class="btn wa" id="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a></div><div class="navrow" style="margin-top:10px"><button class="btn ghost" type="button" id="prev">Retour</button><button class="btn ghost" type="button" id="copy" style="flex:1">Copier mes réponses</button></div><p class="note">WhatsApp ne s’ouvre pas ? Copiez vos réponses et envoyez-les au +261 38 71 638 98.</p>`;
+  buildLink();
+ }
+}
+
+function go(n){step=n;save();render();card.scrollIntoView({behavior:'smooth',block:'start'})}
+
+f.addEventListener('change',read);
+f.addEventListener('input',read);
+f.addEventListener('submit',e=>e.preventDefault());
+f.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+nav.addEventListener('click',async e=>{
+ const id=e.target.closest('button,a')?.id;
+ if(id==='next'){read();if(check())go(step+1)}
+ if(id==='prev'){read();go(step-1)}
+ if(id==='copy'){try{await navigator.clipboard.writeText(msg||text(''));e.target.textContent='Copié ✓'}catch(err){e.target.textContent='Copie impossible'}}
+});
+render();
+}
+</script>
+</body>
+</html>

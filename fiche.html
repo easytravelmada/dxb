@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche client · Dubaï sur mesure</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Fiche client imprimable : en-tête bleu marine et or, réponses rangées par étape, prête à enregistrer en PDF */
+:root{--navy:#0f1d3a;--gold:#c9a24a;--ink:#16213a;--mute:#5d6680;--line:#e7e0cf;--bg:#f3efe6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Montserrat,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;flex-wrap:wrap;padding:10px max(4vw,12px);background:var(--navy)}
+.bar button,.bar a{flex:1 1 160px;min-height:46px;border-radius:12px;border:0;font:600 15px Montserrat,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;padding:0 14px}
+.pdf{background:linear-gradient(135deg,#d9b866,#b8913f);color:var(--navy)}
+.rep{background:#1f9d55;color:#fff}
+.tip{color:#c7cde0;font-size:13px;width:100%;text-align:center}
+.sheet{max-width:800px;margin:20px auto 40px;background:#fff;box-shadow:0 10px 40px rgba(15,29,58,.12)}
+header{background:var(--navy);color:#fff;padding:28px 32px 24px;border-bottom:3px solid var(--gold)}
+.brand{color:#e8cf8f;font-size:13px;font-weight:600}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(28px,6vw,38px);line-height:1.1;margin:8px 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:#dfe3ee}
+.meta b{color:#e8cf8f;font-weight:500}
+section{padding:18px 32px 6px}
+h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:20px;color:var(--navy);margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--gold)}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr)}
+dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mute);font-size:13px;font-weight:500;padding-right:12px}
+dd{white-space:pre-wrap;overflow-wrap:anywhere}
+dd.no{color:#a9aebb}
+footer{padding:18px 32px 26px;font-size:12px;color:var(--mute);text-align:center}
+.msg{max-width:560px;margin:60px auto;padding:24px;background:#fff;border-radius:14px;text-align:center}
+@media(max-width:600px){header,section,footer{padding-left:18px;padding-right:18px}dl{grid-template-columns:minmax(0,1fr)}dt{padding-bottom:0;border:0}dd{padding-top:2px}.sheet{margin:0}}
+@media print{@page{size:A4;margin:12mm}body{background:#fff}.bar{display:none}.sheet{box-shadow:none;margin:0;max-width:none}header,h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="app"><p class="msg">Chargement de la fiche…</p></div>
+<script src="questions.js"></script>
+<script>
+{
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function main(){
+ const h=location.hash.slice(1);
+ if(!h){app.innerHTML='<p class="msg">Aucune réponse dans ce lien. Ouvrez la fiche depuis le message WhatsApp du client.</p>';return}
+ let A;
+ try{A=await QV.unpack(h)}catch(e){app.innerHTML='<p class="msg">Ce lien est incomplet ou abîmé. Demandez au client de renvoyer le questionnaire.</p>';return}
+ const {S,val,phone}=QV;
+ const nom=A.nom||'Client';
+ const tel=phone(A),digits=tel.replace(/\D/g,'');
+ document.title=`Fiche ${nom} · Dubaï sur mesure`;
+ const sections=S.map(s=>`<section><h2>${esc(s.t)}</h2><dl>${s.q.map(q=>{const v=val(A,q);return `<dt>${esc(q.s)}</dt><dd${v?'':' class="no"'}>${v?esc(v):'—'}</dd>`}).join('')}</dl></section>`).join('');
+ app.innerHTML=`<div class="bar"><button class="pdf" type="button" id="pdf">Enregistrer en PDF</button>${digits?`<a class="rep" href="https://wa.me/${digits}" target="_blank" rel="noopener">Répondre à ${esc(nom.split(' ')[0])} sur WhatsApp</a>`:''}<div class="tip">Sur téléphone : « Enregistrer en PDF », puis choisissez « Enregistrer au format PDF » ou « Partager ».</div></div>
+ <article class="sheet"><header><div class="brand">Easy Travel × Dubaï Bons Plans · Questionnaire voyageur</div><h1>${esc(nom)}</h1><div class="meta">${tel?`<span><b>WhatsApp</b> ${esc(tel)}</span>`:''}${A.email?`<span><b>E-mail</b> ${esc(A.email)}</span>`:''}${A._d?`<span><b>Reçu le</b> ${esc(A._d)}</span>`:''}</div></header>${sections}<footer>Easy Travel × Dubaï Bons Plans · Dubaï selon vos envies. Dubaï à votre manière.</footer></article>`;
+ document.getElementById('pdf').addEventListener('click',()=>window.print());
+}
+main();
+}
+</script>
+</body>
+</html>
