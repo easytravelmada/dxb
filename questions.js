@@ -19,7 +19,7 @@ const Q = [
  {id:'resa',g:'Budget et organisation',s:'Réservations',k:'cards',img:'plage.jpg',t:()=>'Vols et hôtel, c’est déjà réservé ?',o:[['Tout est réservé','Vols et hôtel'],['Seulement les vols','Il manque l’hôtel'],['Rien encore','On peut s’en occuper']],extra:{on:['Tout est réservé','Seulement les vols'],ph:'Quartier ou hôtel, si vous le connaissez (facultatif)',opt:1},r:{'Rien encore':'Parfait, on peut tout organiser pour vous.'}},
  {id:'accomp',g:'Budget et organisation',s:'Accompagnement',k:'cards',img:'burj.jpg',t:()=>'Jusqu’où voulez-vous qu’on vous accompagne ?',o:[['Itinéraire sur mesure','On vous conseille, vous réservez'],['Organisation complète','On réserve tout pour vous'],['Tout compris + présence sur place','Notre équipe vous suit pendant le séjour']]},
  {id:'mot',g:'Budget et organisation',s:'Un dernier mot',k:'area',img:'photo.jpg',t:()=>'Un dernier mot ?',h:'Un incontournable, une chose à éviter, un régime alimentaire, une question… (facultatif)',ph:'Ex : je veux voir Burj Khalifa au coucher du soleil, j’ai le vertige, nous mangeons halal…'},
- {id:'tel',g:'Contact',s:'WhatsApp',k:'contact',img:'jardin.jpg',t:A=>`Dernière étape${A.nom?', '+A.nom.split(' ')[0]:''} : où vous envoyer votre proposition ?`,req:1}
+ {id:'tel',g:'Contact',s:'WhatsApp',k:'contact',img:'jardin.jpg',t:A=>`Dernière étape${A.nom?', '+A.nom.split(' ')[0]:''}\u00a0: où vous envoyer votre proposition\u00a0?`,req:1}
 ];
 const G = [...new Set(Q.map(q => q.g))];
 const S = G.map(g => ({t:g, q:Q.filter(q => q.g === g)}));

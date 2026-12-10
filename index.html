@@ -82,7 +82,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);outline:none}
       <span class="count" id="count"></span>
     </div>
     <img class="ban" id="ban" alt="">
-    <div class="body"><div id="stage"></div><p class="react" id="react" aria-live="polite"></p><div id="nav"></div></div>
+    <div class="body"><div class="resume" id="resume" hidden><span>Vous aviez déjà commencé ce questionnaire.</span><div><button type="button" id="cont">Continuer</button><button type="button" id="fresh">Recommencer</button></div></div><div id="stage"></div><p class="react" id="react" aria-live="polite"></p><div id="nav"></div></div>
   </div>
 </main>
 
@@ -132,6 +132,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--gold);cursor:pointer
 .sum li span{flex:1}
 .sum li b{display:block;font-size:13px;color:var(--mute);font-weight:500}
 .sum button{background:none;border:0;color:var(--acc);font-size:14px;cursor:pointer;text-decoration:underline;min-height:44px}
+.resume{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:0 0 18px;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--gold);font-size:14px}
+.resume[hidden]{display:none}
+.resume div{display:flex;gap:8px}
+.resume button{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
+.resume #cont{background:var(--navy);color:var(--gold2);border-color:var(--gold)}
 .restart{display:block;margin:14px auto 0;background:none;border:0;color:var(--acc);font-weight:600;font-size:15px;cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:3px;text-align:center}
 .note{font-size:14px;color:var(--mute);margin-top:12px;text-align:center}
 .done{text-align:center}
@@ -144,7 +149,7 @@ footer strong{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-
   Easy Travel × Dubaï Bons Plans · WhatsApp +261 38 71 638 98 · Dubaï +971 55 184 4385
 </footer>
 
-<script src="questions.js?v=5"></script>
+<script src="questions.js?v=6"></script>
 <script>
 {
 const {WA,CODES,Q,S,has:H,showExtra:SX,val:V,phone,pack}=window.QV;
@@ -152,9 +157,9 @@ const KEY='etdbp-quiz-v3';
 const HOSTED=/^https?:$/.test(location.protocol)&&!/claude/i.test(location.hostname);
 const $=id=>document.getElementById(id);
 const stage=$('stage'),nav=$('nav'),react=$('react'),ban=$('ban'),quiz=$('quiz');
-let A={nuits:7},i=0,timer=0,carry='';
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){A=s.a||A;i=Math.min(s.i||0,Q.length)}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:A,i}))}catch(e){}};
+let A={nuits:7},i=0,timer=0,carry='',sent=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){A=s.a||A;i=Math.min(s.i||0,Q.length);sent=!!s.sent}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:A,i,sent}))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const has=(id,v)=>H(A,id,v),showExtra=q=>SX(A,q);
 const first=()=>(A.nom||'').split(' ')[0];
@@ -184,9 +189,10 @@ function navHTML(q){
 
 function render(dir=1){
  clearTimeout(timer);react.textContent='';
- $('back').disabled=i===0;
+ $('back').disabled=i===0||sent;
  $('barfill').style.width=`${Math.round(Math.min(i,Q.length)/Q.length*100)}%`;
- $('count').textContent=i<Q.length?`${i+1} / ${Q.length}`:'Terminé';
+ $('count').textContent=i<Q.length?`${i+1} / ${Q.length}`:sent?'Envoyé':'Terminé';
+ if(sent)return sentScreen();
  if(i>=Q.length)return recap();
  const q=Q[i];
  if(q.k==='range'&&(A[q.id]===undefined||A[q.id]===''))A[q.id]=q.def;
@@ -271,7 +277,7 @@ function recap(){
  buildLink();
 }
 
-stage.addEventListener('click',async e=>{const b=e.target.closest('[data-edit]');if(b)go(+b.dataset.edit,-1);if(e.target.closest('#restart,#restart2')){A={nuits:7};carry='';try{localStorage.removeItem(KEY)}catch(err){}go(0,-1);return}if(e.target.closest('#copy')){try{await navigator.clipboard.writeText(msg||text(''));e.target.textContent='Copié ✓'}catch(err){e.target.textContent='Copie impossible'}}});
+stage.addEventListener('click',async e=>{const b=e.target.closest('[data-edit]');if(b)go(+b.dataset.edit,-1);if(e.target.closest('#restart,#restart2,#again')){restart();return}if(e.target.closest('#wa')){sent=true;save();setTimeout(()=>render(),700);return}if(e.target.closest('#seeans')){sent=false;save();render(-1);return}if(e.target.closest('#copy')){try{await navigator.clipboard.writeText(msg||text(''));e.target.textContent='Copié ✓'}catch(err){e.target.textContent='Copie impossible'}}});
 nav.addEventListener('click',async e=>{
  const id=e.target.closest('button,a')?.id;
  if(id==='next')next();
@@ -279,6 +285,15 @@ nav.addEventListener('click',async e=>{
 });
 $('back').addEventListener('click',()=>go(i-1,-1));
 $('start').addEventListener('click',()=>{quiz.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>stage.querySelector('input,button')?.focus({preventScroll:true}),500)});
+function restart(){A={nuits:7};carry='';sent=false;i=0;$('resume').hidden=true;try{localStorage.removeItem(KEY)}catch(err){}go(0,-1)}
+function sentScreen(){
+ ban.src='plage.jpg';ban.hidden=false;nav.innerHTML='';react.textContent='';
+ stage.innerHTML=`<div class="scr done"><div class="seal" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#e8cf8f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h2>Votre demande a été envoyée${first()?', '+esc(first()):''} !</h2><p class="hint">Merci pour votre confiance. Nous revenons vers vous très vite sur WhatsApp avec une proposition sur mesure.</p><p class="hint" style="font-size:13px">Le message n’est pas parti ? Appuyez sur « Envoyer » dans WhatsApp, ou renvoyez-le ci-dessous.</p></div><div class="navrow"><button class="btn main" type="button" id="again">Faire une nouvelle demande</button></div><div class="navrow" style="margin-top:10px"><a class="btn ghost" id="wa2" href="https://wa.me/${WA}" target="_blank" rel="noopener">Renvoyer sur WhatsApp</a></div><button class="restart" type="button" id="seeans">Revoir mes réponses</button>`;
+ buildLink().then(()=>{const w=$('wa2');if(w)w.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`});
+}
+$('cont').addEventListener('click',()=>{$('resume').hidden=true});
+$('fresh').addEventListener('click',restart);
+if(!sent&&i>0)$('resume').hidden=false;
 render();
 }
 </script>
